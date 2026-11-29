@@ -1,9 +1,9 @@
 {
-  "updated": "2026-11-28T19:19:11Z",
+  "updated": "2026-11-29T04:37:30Z",
   "summary": {
-    "total_distance_km": 4453.0,
-    "total_runs": 932,
-    "total_duration_hours": 459.8,
+    "total_distance_km": 4458.1,
+    "total_runs": 933,
+    "total_duration_hours": 460.4,
     "since_date": "2024-01-03",
     "current_vo2max": 57.1,
     "current_rhr": 44.6
@@ -27,9 +27,9 @@
     },
     "2026": {
       "year": "2026",
-      "runs": 239,
-      "distance_km": 1220.5,
-      "duration_hours": 122.5,
+      "runs": 240,
+      "distance_km": 1225.6,
+      "duration_hours": 123.1,
       "avg_pace_min_km": 6.01,
       "avg_hr": 138.1
     }
@@ -4570,6 +4570,21 @@
   },
   "activities": [
     {
+      "id": 25230913247,
+      "name": "Setagaya Ward Running",
+      "type": "running",
+      "date": "2026-11-29 10:12:47",
+      "distance_km": 5.07,
+      "duration_min": 34.9,
+      "avg_hr": 120.0,
+      "max_hr": 141.0,
+      "calories": 319.0,
+      "avg_pace_min_km": 6.88,
+      "elevation_gain_m": 15.0,
+      "location": "Setagaya Ward",
+      "typeLabel": "Run"
+    },
+    {
       "id": 25223530856,
       "name": "Setagaya Ward Running",
       "type": "running",
@@ -4671,21 +4686,6 @@
       "calories": 488.0,
       "avg_pace_min_km": 5.95,
       "elevation_gain_m": 27.0,
-      "location": "Setagaya Ward",
-      "typeLabel": "Run"
-    },
-    {
-      "id": 25103070616,
-      "name": "Setagaya Ward Running",
-      "type": "running",
-      "date": "2026-11-17 08:01:51",
-      "distance_km": 7.28,
-      "duration_min": 43.7,
-      "avg_hr": 142.0,
-      "max_hr": 153.0,
-      "calories": 480.0,
-      "avg_pace_min_km": 6.0,
-      "elevation_gain_m": 24.0,
       "location": "Setagaya Ward",
       "typeLabel": "Run"
     }
