@@ -249,6 +249,94 @@ blockquote cite {
   font-style: normal;
 }
 
+.inline-dialog-trigger {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: var(--link);
+  cursor: pointer;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.15s ease, color 0.15s ease;
+}
+
+.inline-dialog-trigger:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+.sub-reading-modal-backdrop {
+  z-index: 110;
+}
+
+.sub-reading-modal {
+  z-index: 111;
+  max-width: min(94vw, 52rem);
+}
+
+.poem-book {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.35em;
+}
+
+.poem-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 236px;
+  gap: 16px 26px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.poem-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.poem-stanza-copy {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.poem-illustration {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 16 / 9;
+}
+
+.modal-body .poem-illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 680px) {
+  .poem-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px 0;
+  }
+
+  .poem-illustration {
+    max-width: 300px;
+  }
+}
+
 .skip {
   position: absolute;
   left: 14px;

@@ -7,7 +7,13 @@
   var modalBody = null;
   var modalCloseBtn = null;
   var modalCopyBtn = null;
+  var subModal = null;
+  var subModalBackdrop = null;
+  var subModalBody = null;
+  var subModalCloseBtn = null;
+  var subModalBackBtn = null;
   var previouslyFocusedEl = null;
+  var previouslySubFocusedEl = null;
   var clickListenerAttached = false; // guard: only ever attach ONE click listener
   var modalStatePushed = false;      // tracks whether we pushed a history state for this modal open
   var closingFromPopstate = false;   // prevents recursive popstate → closeModal → history.back loop
@@ -103,7 +109,76 @@
     // Stop clicks inside the modal from bubbling to the backdrop / document
     modal.addEventListener('click', function (e) {
       e.stopPropagation();
+      var trigger = e.target.closest('[data-dialog-target]');
+      if (trigger) {
+        e.preventDefault();
+        openSubModal(trigger.getAttribute('data-dialog-target'), trigger);
+      }
     });
+
+    // Secondary nested dialog (e.g. poem picture-book overlay)
+    var existingSub = document.getElementById('sub-reading-modal');
+    if (existingSub) {
+      subModal = existingSub;
+      subModalBackdrop = document.getElementById('sub-reading-modal-backdrop');
+      subModalBody = subModal.querySelector('.modal-body');
+      subModalCloseBtn = subModal.querySelector('.modal-close-btn');
+      subModalBackBtn = subModal.querySelector('.sub-modal-back-btn');
+    } else {
+      subModalBackdrop = document.createElement('div');
+      subModalBackdrop.id = 'sub-reading-modal-backdrop';
+      subModalBackdrop.className = 'reading-modal-backdrop sub-reading-modal-backdrop';
+      subModalBackdrop.setAttribute('aria-hidden', 'true');
+
+      subModal = document.createElement('div');
+      subModal.id = 'sub-reading-modal';
+      subModal.className = 'reading-modal sub-reading-modal';
+      subModal.setAttribute('role', 'dialog');
+      subModal.setAttribute('aria-modal', 'true');
+
+      var subHeader = document.createElement('div');
+      subHeader.className = 'modal-header';
+
+      subModalBackBtn = document.createElement('button');
+      subModalBackBtn.type = 'button';
+      subModalBackBtn.className = 'modal-copy-btn sub-modal-back-btn';
+      subModalBackBtn.setAttribute('aria-label', 'Back to entry');
+      subModalBackBtn.innerHTML = '&larr; Back';
+
+      subModalCloseBtn = document.createElement('button');
+      subModalCloseBtn.type = 'button';
+      subModalCloseBtn.className = 'modal-close-btn';
+      subModalCloseBtn.setAttribute('aria-label', 'Close poem dialog');
+      subModalCloseBtn.innerHTML = '&times;';
+
+      subHeader.appendChild(subModalBackBtn);
+      subHeader.appendChild(subModalCloseBtn);
+
+      subModalBody = document.createElement('div');
+      subModalBody.className = 'modal-body';
+
+      subModal.appendChild(subHeader);
+      subModal.appendChild(subModalBody);
+
+      document.body.appendChild(subModalBackdrop);
+      document.body.appendChild(subModal);
+
+      subModalCloseBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeSubModal();
+      });
+      subModalBackBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeSubModal();
+      });
+      subModalBackdrop.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeSubModal();
+      });
+      subModal.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+    }
 
     // Copy link button
     modalCopyBtn.addEventListener('click', function (e) {
@@ -124,11 +199,17 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (!modal || !modal.classList.contains('active')) return;
+      var activeDialog = (subModal && subModal.classList.contains('active')) ? subModal
+        : (modal && modal.classList.contains('active')) ? modal : null;
+      if (!activeDialog) return;
       if (e.key === 'Escape') {
-        closeModal();
+        if (activeDialog === subModal) {
+          closeSubModal();
+        } else {
+          closeModal();
+        }
       } else if (e.key === 'Tab') {
-        var focusables = getFocusableElements(modal);
+        var focusables = getFocusableElements(activeDialog);
         if (focusables.length === 0) {
           e.preventDefault();
           return;
@@ -136,12 +217,12 @@
         var firstEl = focusables[0];
         var lastEl = focusables[focusables.length - 1];
         if (e.shiftKey) {
-          if (document.activeElement === firstEl || !modal.contains(document.activeElement)) {
+          if (document.activeElement === firstEl || !activeDialog.contains(document.activeElement)) {
             e.preventDefault();
             lastEl.focus();
           }
         } else {
-          if (document.activeElement === lastEl || !modal.contains(document.activeElement)) {
+          if (document.activeElement === lastEl || !activeDialog.contains(document.activeElement)) {
             e.preventDefault();
             firstEl.focus();
           }
@@ -205,8 +286,35 @@
     modalCloseBtn.focus();
   }
 
+  function openSubModal(targetId, triggerEl) {
+    if (!targetId || !subModal) return;
+    var source = document.getElementById(targetId);
+    if (!source) return;
+
+    previouslySubFocusedEl = triggerEl || document.activeElement;
+    subModalBody.innerHTML = source.innerHTML;
+    subModal.scrollTop = 0;
+
+    subModalBackdrop.classList.add('active');
+    subModal.classList.add('active');
+    if (subModalCloseBtn) subModalCloseBtn.focus();
+  }
+
+  function closeSubModal(skipFocusRestore) {
+    if (!subModal || !subModal.classList.contains('active')) return;
+    subModalBackdrop.classList.remove('active');
+    subModal.classList.remove('active');
+    if (!skipFocusRestore && previouslySubFocusedEl && typeof previouslySubFocusedEl.focus === 'function') {
+      try {
+        previouslySubFocusedEl.focus();
+      } catch (err) {}
+    }
+    previouslySubFocusedEl = null;
+  }
+
   function closeModal() {
     if (!modal) return;
+    closeSubModal(true);
     modalBackdrop.classList.remove('active');
     modal.classList.remove('active');
     document.body.classList.remove('modal-open');
