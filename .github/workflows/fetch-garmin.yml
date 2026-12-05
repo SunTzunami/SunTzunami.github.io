@@ -24,10 +24,25 @@ jobs:
         run: |
           set -euo pipefail
 
+          garmin_curl() {
+            local out_file="$1"
+            shift
+            local status
+            status=$(curl -sS --retry 3 --retry-delay 5 --retry-all-errors -w '%{http_code}' -o "$out_file" "$@")
+            if [ "$status" -ge 400 ]; then
+              echo "::error::Garmin API request failed (HTTP ${status}): $(cat "$out_file")" >&2
+              rm -f "$out_file"
+              return 1
+            fi
+          }
+
           # 1. Get bearer token
-          TOKEN=$(curl -sf -X POST \
+          TMP_TOKEN=$(mktemp)
+          garmin_curl "$TMP_TOKEN" -X POST \
             'https://personal.connectapi.garmin.com/personalapitoken-service/personal-api/personal-api-key/token' \
-            -H "Authorization: ApiKey ${GARMIN_API_KEY}" )
+            -H "Authorization: ApiKey ${GARMIN_API_KEY}"
+          TOKEN=$(cat "$TMP_TOKEN")
+          rm -f "$TMP_TOKEN"
 
           if [ -z "$TOKEN" ]; then
             echo "::error::Failed to obtain Garmin bearer token"
@@ -35,10 +50,9 @@ jobs:
           fi
 
           # 2. Fetch last 10 running activities
-          curl -sf -X GET \
+          garmin_curl garmin-activities-raw.json -X GET \
             'https://personal.connectapi.garmin.com/activitylist-service/activities/search/activities?start=0&limit=10&activityType=running' \
-            -H "Authorization: Bearer ${TOKEN}" \
-            -o garmin-activities-raw.json
+            -H "Authorization: Bearer ${TOKEN}"
 
           # 3. Transform into lightweight JSON for the site, download FITs & fetch weather
           GARMIN_TOKEN="${TOKEN}" python3 - <<'PYEOF'
