@@ -15,7 +15,7 @@ Built with plain HTML, CSS, and vanilla JavaScript. No frameworks, build tools, 
 ├── personal.html         # Running analytics, muses, and reading
 ├── moti.html             # In memory of Moti (मोती)
 ├── 404.html              # 404 page
-├── SwamiSajagCV2026.pdf  # CV
+├── SwamiSajagDec2026CV.pdf  # CV
 ├── style.css             # Stylesheet (light & dark themes)
 ├── script.js             # Navigation and header dog animation
 ├── fonts/                # Self-hosted fonts (Newsreader & Hanken Grotesk)
