@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" width="760" height="760">
+  <rect width="760" height="760" fill="#f1f1ee"/>
+  <!-- Rising amber horizon disc -->
+  <circle cx="380" cy="316" r="118" fill="#b5771f" opacity="0.88"/>
+  <!-- Quiet charcoal horizon & perspective tennis court lines -->
+  <path d="M 0 382 L 760 382" stroke="#1b1c1e" stroke-width="3.5"/>
+  <!-- Court surface bands (woodblock silhouette) -->
+  <polygon points="88,638 672,638 524,382 236,382" fill="none" stroke="#1b1c1e" stroke-width="10"/>
+  <line x1="380" y1="382" x2="380" y2="638" stroke="#1b1c1e" stroke-width="4" opacity="0.65"/>
+  <line x1="176" y1="486" x2="584" y2="486" stroke="#1b1c1e" stroke-width="4" opacity="0.7"/>
+  <!-- Minimalist net line -->
+  <line x1="196" y1="406" x2="564" y2="406" stroke="#1b1c1e" stroke-width="5"/>
+  <line x1="196" y1="406" x2="196" y2="438" stroke="#1b1c1e" stroke-width="6"/>
+  <line x1="564" y1="406" x2="564" y2="438" stroke="#1b1c1e" stroke-width="6"/>
+  <!-- Fine net crosshatch -->
+  <g stroke="#1b1c1e" stroke-width="1.4" opacity="0.32">
+    <line x1="226" y1="406" x2="226" y2="428"/><line x1="262" y1="406" x2="262" y2="428"/>
+    <line x1="298" y1="406" x2="298" y2="428"/><line x1="334" y1="406" x2="334" y2="428"/>
+    <line x1="370" y1="406" x2="370" y2="428"/><line x1="406" y1="406" x2="406" y2="428"/>
+    <line x1="442" y1="406" x2="442" y2="428"/><line x1="478" y1="406" x2="478" y2="428"/>
+    <line x1="514" y1="406" x2="514" y2="428"/><line x1="546" y1="406" x2="546" y2="428"/>
+    <line x1="196" y1="416" x2="564" y2="416"/><line x1="196" y1="426" x2="564" y2="426"/>
+  </g>
+  <!-- Vintage wooden racket resting near baseline -->
+  <g transform="translate(274 568) rotate(-28)">
+    <rect x="-11" y="48" width="22" height="106" rx="6" fill="#1b1c1e"/>
+    <path d="M -28 -68 C -62 -68, -68 24, -22 50 L -10 56 L 10 56 L 22 50 C 68 24, 62 -68, 28 -68 Z"
+          fill="none" stroke="#1b1c1e" stroke-width="14"/>
+    <g stroke="#1b1c1e" stroke-width="2" opacity="0.55">
+      <line x1="-30" y1="-60" x2="-30" y2="38"/><line x1="-10" y1="-64" x2="-10" y2="48"/>
+      <line x1="10" y1="-64" x2="10" y2="48"/><line x1="30" y1="-60" x2="30" y2="38"/>
+      <line x1="-50" y1="-34" x2="50" y2="-34"/><line x1="-54" y1="-10" x2="54" y2="-10"/>
+      <line x1="-48" y1="14" x2="48" y2="14"/><line x1="-36" y1="36" x2="36" y2="36"/>
+    </g>
+  </g>
+  <!-- Single glowing amber tennis ball resting right where you stand -->
+  <circle cx="436" cy="598" r="24" fill="#b5771f" stroke="#1b1c1e" stroke-width="4"/>
+  <path d="M 418 584 C 430 594, 434 606, 426 618" fill="none" stroke="#f1f1ee" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 454 584 C 442 594, 438 606, 446 618" fill="none" stroke="#f1f1ee" stroke-width="3" stroke-linecap="round"/>
+  <!-- Soft ink shadow under ball -->
+  <ellipse cx="442" cy="624" rx="22" ry="5" fill="#1b1c1e" opacity="0.22"/>
+</svg>

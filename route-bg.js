@@ -241,6 +241,9 @@
             if (newPage === 'personal') {
               if (window.initPersonalPage) window.initPersonalPage();
             }
+            if (newPage === 'quotes') {
+              if (window.initQuotesPage) window.initQuotesPage();
+            }
             if (window.initModalReader) {
               window.initModalReader();
             }
