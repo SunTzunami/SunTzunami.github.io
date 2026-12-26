@@ -4,16 +4,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Iconic Quotes Collection | Sajag Swami</title>
+  <title>Quotes Collection | Sajag Swami</title>
   <meta name="description"
-    content="A gallery of iconic quotes memorized for random moments and sub 4:00 min/km runs. Open any print to read the quote, vote once, and light up the world map.">
+    content="We come across quotes everywhere - books, television, movies, songs. Some quotes I personally found iconic.">
   <meta name="author" content="Sajag Swami">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f1f1ee">
   <link rel="canonical" href="https://suntzunami.github.io/quotes.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sajag Swami">
-  <meta property="og:title" content="Iconic Quotes Collection | Sajag Swami">
+  <meta property="og:title" content="Quotes Collection | Sajag Swami">
   <meta property="og:description"
     content="Lines repeated on sub 4:00 min/km runs — open any print to read the quote and light up the world map.">
   <meta property="og:url" content="https://suntzunami.github.io/quotes.html">
@@ -57,7 +57,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=31">
+  <link rel="stylesheet" href="style.css?v=37">
   <script src="script.js?v=7" defer></script>
   <script src="route-bg.js?v=12" defer></script>
 </head>
@@ -204,30 +204,15 @@
   <main id="main">
     <header class="page-header quotes-header">
       <p class="quotes-breadcrumb"><a href="personal.html">← Personal</a></p>
-      <h1>Iconic Quotes Collection</h1>
-      <p class="page-intro">Some memorable quotes I've come across in songs/movies/books/poems. Tap any plate to read
-        the
-        full quote, then
-        upvote to light up the world map.</p>
+      <h1>Quotes Collection</h1>
+      <p class="page-intro">Some memorable quotes I've come across in songs/movies/books/poems...</p>
     </header>
 
     <section class="section quotes-section" aria-label="Quote gallery">
-      <div class="quotes-toolbar">
-        <p class="quotes-summary" id="quotes-summary" aria-live="polite">Loading collection…</p>
-        <div class="quotes-filters" id="quotes-filters" role="group" aria-label="Filter revealed quotes by country">
-        </div>
-      </div>
-
       <div class="quotes-grid" id="quotes-grid" role="list">
         <noscript>
           <p class="quotes-noscript">Enable JavaScript to browse the quote gallery and interactive world map.</p>
         </noscript>
-      </div>
-
-      <div class="quotes-privacy-note">
-        <p><strong>Privacy:</strong> When live, votes are counted by <strong>country only</strong> (using Cloudflare’s
-          coarse edge country header). No IP addresses, names, accounts, or browser location permissions are stored—only
-          aggregate counts per quote and country. VPN users appear under their VPN exit country.</p>
       </div>
 
       <div class="quotes-demo-note" id="quotes-demo-note">
@@ -261,8 +246,7 @@
                 <span class="qm-source" id="qm-source"></span>
               </p>
               <div class="qm-vote-row">
-                <button type="button" class="qm-vote-btn" id="qm-vote-btn"></button>
-                <span class="qm-vote-hint" id="qm-vote-hint"></span>
+                <button type="button" class="qm-vote-btn" id="qm-vote-btn" aria-label="Upvote"></button>
               </div>
             </div>
           </div>
@@ -285,7 +269,7 @@
 
         <footer class="qm-footer">
           <button type="button" class="run-nav-btn" id="qm-prev">← Prev</button>
-          <span class="run-modal-counter" id="qm-counter">1 of 15</span>
+          <span class="run-modal-counter" id="qm-counter">1 of 16</span>
           <button type="button" class="run-nav-btn" id="qm-next">Next →</button>
         </footer>
       </div>
@@ -293,7 +277,7 @@
   </main>
 
   <footer class="footer">Last updated: December 2026</footer>
-  <script src="quotes.js?v=12" defer></script>
+  <script src="quotes.js?v=18" defer></script>
 </body>
 
 </html>

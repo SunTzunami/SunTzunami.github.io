@@ -28,7 +28,6 @@
   var QUOTES = [
     {
       id: 'alexander-kingdom',
-      added: '2026-12-23',
       image: 'images/quotes/alexander-kingdom.jpg',
       tease: 'Ask for thyself another kingdom…',
       text: 'My son, ask for thyself another kingdom, for that which I leave is too small for thee.',
@@ -38,7 +37,6 @@
     },
     {
       id: 'blake-grain-of-sand',
-      added: '2026-12-23',
       image: 'images/quotes/blake-grain-of-sand.jpg',
       tease: 'To see a World in a Grain of Sand…',
       lines: [
@@ -53,7 +51,6 @@
     },
     {
       id: 'mj-limits',
-      added: '2026-12-23',
       image: 'images/quotes/mj-limits.jpg',
       tease: 'Limits, like fears…',
       text: 'Limits, like fears, are often just an illusion.',
@@ -63,7 +60,6 @@
     },
     {
       id: 'kipling-triumph',
-      added: '2026-12-23',
       image: 'images/quotes/kipling-triumph.jpg',
       tease: 'If you can meet with Triumph and Disaster…',
       lines: [
@@ -76,7 +72,6 @@
     },
     {
       id: 'gibran-half',
-      added: '2026-12-23',
       image: 'images/quotes/gibran-half.jpg',
       tease: 'Half of what I say is meaningless…',
       text: 'Half of what I say is meaningless; but I say it so that the other half may reach you.',
@@ -86,7 +81,6 @@
     },
     {
       id: 'maximus-eternity',
-      added: '2026-12-23',
       image: 'images/quotes/maximus-eternity.jpg',
       tease: 'What we do in life…',
       text: 'What we do in life, echoes in eternity.',
@@ -96,8 +90,7 @@
     },
     {
       id: 'rhcp-stumble',
-      added: '2026-12-23',
-      image: 'images/quotes/rhcp-stumble.svg',
+      image: 'images/quotes/rhcp-stumble.jpg',
       tease: 'Complete the motion if you stumble.',
       text: 'Complete the motion if you stumble.',
       author: 'Red Hot Chili Peppers',
@@ -106,7 +99,6 @@
     },
     {
       id: 'durant-habit',
-      added: '2026-12-23',
       image: 'images/quotes/durant-habit.jpg',
       tease: 'We are what we repeatedly do…',
       text: 'We are what we repeatedly do. Excellence, then, is not an act, but a habit.',
@@ -115,7 +107,6 @@
     },
     {
       id: 'pinky-brain',
-      added: '2026-12-23',
       image: 'images/quotes/pinky-brain.jpg',
       tease: 'What are we gonna do tonight?',
       lines: [
@@ -127,7 +118,6 @@
     },
     {
       id: 'wintle-thinking',
-      added: '2026-12-23',
       image: 'images/quotes/wintle-thinking.jpg',
       tease: "Life's battles don't always go…",
       lines: [
@@ -142,7 +132,6 @@
     },
     {
       id: 'kipling-minute',
-      added: '2026-12-23',
       image: 'images/quotes/kipling-minute.jpg',
       tease: 'If you can fill the unforgiving minute…',
       lines: [
@@ -155,7 +144,6 @@
     },
     {
       id: 'emmitt-preseason',
-      added: '2026-12-23',
       image: 'images/quotes/emmitt-preseason.jpg',
       tease: 'All men are created equal…',
       text: 'All men are created equal, some work harder in preseason.',
@@ -164,7 +152,6 @@
     },
     {
       id: 'tupac-wheel',
-      added: '2026-12-23',
       image: 'images/quotes/tupac-wheel.jpg',
       tease: 'Life’s a Wheel of Fortune…',
       text: 'Life’s a Wheel of Fortune, here’s my chance to spin it.',
@@ -173,8 +160,15 @@
       mockCounts: { US: 15, BR: 7, CA: 5, IN: 4, DE: 3, GB: 2 }
     },
     {
+      id: 'arthur-ashe',
+      image: 'images/quotes/arthur-ashe.jpg',
+      tease: 'Start where you are…',
+      text: 'Start where you are, use what you have, do what you can.',
+      author: 'Arthur Ashe',
+      mockCounts: { IN: 11, US: 10, JP: 9, GB: 6, CA: 5, DE: 4, BR: 2 }
+    },
+    {
       id: 'blake-night-morn',
-      added: '2026-12-23',
       image: 'images/quotes/blake-night-morn.jpg',
       tease: 'Every Night & every Morn…',
       lines: [
@@ -190,13 +184,12 @@
       mockCounts: { GB: 12, JP: 7, DE: 5, US: 3, IN: 2 }
     },
     {
-      id: 'arthur-ashe',
-      added: '2026-12-23',
-      image: 'images/quotes/arthur-ashe.svg',
-      tease: 'Start where you are…',
-      text: 'Start where you are, use what you have, do what you can.',
-      author: 'Arthur Ashe',
-      mockCounts: { IN: 11, US: 10, JP: 9, GB: 6, CA: 5, DE: 4, BR: 2 }
+      id: 'kobe-rest',
+      image: 'images/quotes/kobe-rest.jpg',
+      tease: 'Rest at the end…',
+      text: 'Rest at the end not in the middle.',
+      author: 'Kobe Bryant',
+      mockCounts: { US: 19, IN: 14, JP: 11, CA: 7, GB: 5, DE: 4, BR: 4 }
     }
   ];
 
@@ -301,19 +294,6 @@
     writeString(STORAGE_DEMO_COUNTRY, state.demoCountry);
   }
 
-  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-  function formatAddedDate(iso) {
-    if (!iso) return '';
-    var parts = String(iso).split('-');
-    if (parts.length !== 3) return iso;
-    var y = parts[0];
-    var m = parseInt(parts[1], 10) - 1;
-    var d = parseInt(parts[2], 10);
-    if (isNaN(m) || isNaN(d) || m < 0 || m > 11) return iso;
-    return MONTHS[m] + ' ' + d + ', ' + y;
-  }
-
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
@@ -339,8 +319,6 @@
 
   function initQuotesPage() {
     var grid = document.getElementById('quotes-grid');
-    var summary = document.getElementById('quotes-summary');
-    var filtersEl = document.getElementById('quotes-filters');
     var resetBtn = document.getElementById('quotes-reset-btn');
     var demoNote = document.getElementById('quotes-demo-note');
     var demoSelect = document.getElementById('quotes-demo-country');
@@ -354,7 +332,6 @@
     var authorEl = document.getElementById('qm-author');
     var sourceEl = document.getElementById('qm-source');
     var voteBtn = document.getElementById('qm-vote-btn');
-    var voteHint = document.getElementById('qm-vote-hint');
     var mapMetaEl = document.getElementById('qm-map-meta');
     var mapStage = document.getElementById('qm-map-stage');
     var mapCanvas = document.getElementById('qm-map-canvas');
@@ -378,7 +355,6 @@
     }
 
     var state = loadLocalState();
-    var activeCountry = 'ALL';
     var tileMap = {};
     var openIndex = -1;
     var lastFocusedTile = null;
@@ -413,22 +389,6 @@
         });
     }
 
-    function getRevealedCount() {
-      return QUOTES.reduce(function (n, q) { return n + (state.pressed[q.id] ? 1 : 0); }, 0);
-    }
-
-    function getRevealedCountryTotals() {
-      var totals = {};
-      QUOTES.forEach(function (q) {
-        if (!state.pressed[q.id]) return;
-        var map = getMergedCounts(q.id);
-        Object.keys(map).forEach(function (cc) {
-          if (map[cc] > 0) totals[cc] = (totals[cc] || 0) + map[cc];
-        });
-      });
-      return totals;
-    }
-
     function populateDemoSelect() {
       if (!demoSelect) return;
       demoSelect.innerHTML = Object.keys(COUNTRIES).map(function (cc) {
@@ -438,83 +398,10 @@
       }).join('');
     }
 
-    function updateSummary() {
-      if (!summary) return;
-      var revealed = getRevealedCount();
-      if (activeCountry === 'ALL') {
-        summary.textContent = QUOTES.length + ' plates \u00b7 ' + revealed + ' revealed by you';
-      } else {
-        var meta = getCountryMeta(activeCountry);
-        var totals = getRevealedCountryTotals();
-        var cVotes = totals[activeCountry] || 0;
-        var matched = QUOTES.filter(function (q) {
-          return state.pressed[q.id] && (getMergedCounts(q.id)[activeCountry] || 0) > 0;
-        }).length;
-        var qLabel = matched === 1 ? 'plate' : 'plates';
-        summary.textContent = meta.name + ' \u00b7 ' + cVotes + ' votes across ' + matched + ' revealed ' + qLabel;
-      }
-    }
-
-    function renderFilters() {
-      if (!filtersEl) return;
-      if (getRevealedCount() === 0) {
-        activeCountry = 'ALL';
-        filtersEl.innerHTML = '<span class="quotes-filters-locked">Vote inside any quote to unlock country filters.</span>';
-        return;
-      }
-
-      var totals = getRevealedCountryTotals();
-      var ordered = getSortedEntries(totals);
-      if (activeCountry !== 'ALL' && !totals[activeCountry]) activeCountry = 'ALL';
-      var revealedTotal = ordered.reduce(function (s, item) { return s + item.count; }, 0);
-
-      var html =
-        '<button type="button" class="quote-filter-pill' + (activeCountry === 'ALL' ? ' is-active' : '') + '" data-country="ALL" aria-pressed="' + (activeCountry === 'ALL') + '">' +
-          '<span>All</span><span class="quote-filter-count">' + revealedTotal + '</span>' +
-        '</button>';
-
-      ordered.forEach(function (item) {
-        var meta = getCountryMeta(item.code);
-        var active = activeCountry === item.code;
-        html +=
-          '<button type="button" class="quote-filter-pill' + (active ? ' is-active' : '') + '" data-country="' + escapeHtml(item.code) + '" aria-pressed="' + active + '">' +
-            '<span>' + escapeHtml(item.code) + '</span>' +
-            '<span class="quote-filter-count">' + item.count + '</span>' +
-          '</button>';
-      });
-
-      filtersEl.innerHTML = html;
-      Array.prototype.forEach.call(filtersEl.querySelectorAll('.quote-filter-pill'), function (pill) {
-        pill.addEventListener('click', function () {
-          var cc = pill.getAttribute('data-country') || 'ALL';
-          if (cc === activeCountry) return;
-          activeCountry = cc;
-          renderFilters();
-          updateAllTiles();
-          updateSummary();
-        });
-      });
-    }
-
     function updateTile(quoteId) {
       var tile = tileMap[quoteId];
       if (!tile) return;
-      var pressed = Boolean(state.pressed[quoteId]);
-      var map = getMergedCounts(quoteId);
-      var countryVotes = activeCountry !== 'ALL' ? (map[activeCountry] || 0) : 0;
-
-      tile.classList.toggle('is-revealed', pressed);
-      tile.classList.toggle('is-dimmed', activeCountry !== 'ALL' && (!pressed || countryVotes === 0));
-
-      var statusEl = tile.querySelector('.quote-tile-status');
-      if (!statusEl) return;
-      if (pressed && activeCountry !== 'ALL' && countryVotes > 0) {
-        statusEl.textContent = activeCountry + ' ' + countryVotes;
-        statusEl.hidden = false;
-      } else {
-        statusEl.textContent = '';
-        statusEl.hidden = true;
-      }
+      tile.classList.toggle('is-revealed', Boolean(state.pressed[quoteId]));
     }
 
     function updateAllTiles() {
@@ -550,19 +437,12 @@
           ? ' is-long'
           : (totalChars > 55 || lineCount >= 2 ? ' is-medium' : '');
 
-        var addedLabel = formatAddedDate(q.added);
-        var addedTileHtml = addedLabel
-          ? '<span class="quote-tile-date">Added ' + escapeHtml(addedLabel) + '</span>'
-          : '';
-
         btn.innerHTML =
           '<img class="quote-tile-img" src="' + escapeHtml(q.image) + '" alt="Illustration for quote by ' + escapeHtml(q.author) + '" loading="lazy" decoding="async" width="600" height="600">' +
           '<span class="quote-tile-index" aria-hidden="true">' + String(idx + 1).padStart(2, '0') + '</span>' +
-          '<span class="quote-tile-status" aria-hidden="true" hidden></span>' +
           '<span class="quote-tile-overlay' + densityCls + '" aria-hidden="true">' +
             '<span class="quote-tile-full">' + fullQuoteHtml + '</span>' +
             '<span class="quote-tile-author">\u2014 ' + escapeHtml(q.author) + '</span>' +
-            addedTileHtml +
           '</span>';
 
         btn.addEventListener('click', function () {
@@ -574,9 +454,7 @@
       });
 
       populateDemoSelect();
-      renderFilters();
       updateAllTiles();
-      updateSummary();
     }
 
     /* ---------- SVG World Map ---------- */
@@ -742,10 +620,7 @@
         artImg.src = q.image;
         artImg.alt = 'Illustration for quote by ' + q.author;
       }
-      if (kickerEl) {
-        var addedText = formatAddedDate(q.added);
-        kickerEl.textContent = 'Plate ' + String(idx + 1).padStart(2, '0') + (addedText ? ' \u00b7 Added ' + addedText : '');
-      }
+      if (kickerEl) kickerEl.textContent = 'Plate ' + String(idx + 1).padStart(2, '0');
       if (quoteTextEl) {
         if (Array.isArray(q.lines) && q.lines.length) {
           quoteTextEl.innerHTML = q.lines.map(function (line) {
@@ -762,24 +637,17 @@
       }
 
       var pressed = Boolean(state.pressed[q.id]);
-      var total = getTotalVotes(q.id);
-      var votedCountry = state.userVotes[q.id] || '';
 
       if (voteBtn) {
         voteBtn.disabled = pressed;
         voteBtn.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+        voteBtn.setAttribute('aria-label', pressed ? 'Upvoted' : 'Upvote');
+        voteBtn.setAttribute('title', pressed ? 'Upvoted' : 'Upvote');
         voteBtn.classList.toggle('is-pressed', pressed);
-        if (pressed) {
-          var meta = votedCountry ? getCountryMeta(votedCountry) : null;
-          voteBtn.innerHTML = 'Voted' + (meta ? ' \u00b7 ' + escapeHtml(votedCountry) : '') + ' <span class="qm-vote-total">' + total + '</span>';
-        } else {
-          voteBtn.innerHTML = '\u25B2 Resonate &amp; reveal map <span class="qm-vote-total">' + total + '</span>';
-        }
-      }
-      if (voteHint) {
-        voteHint.textContent = pressed
-          ? 'Saved in this browser (1 vote per quote)'
-          : '1 click per quote \u2014 unlocks countries below';
+        voteBtn.innerHTML =
+          '<svg class="qm-vote-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+            '<path d="M12 5l7 11H5z"/>' +
+          '</svg>';
       }
 
       if (counterEl) counterEl.textContent = (idx + 1) + ' of ' + QUOTES.length;
@@ -829,9 +697,7 @@
       saveLocalState(state);
 
       renderModal(openIndex, true);
-      renderFilters();
       updateAllTiles();
-      updateSummary();
 
       if (QUOTES_API_BASE) {
         fetch(QUOTES_API_BASE.replace(/\/$/, '') + '/quotes/' + encodeURIComponent(q.id), {
@@ -848,9 +714,7 @@
             if (openIndex >= 0 && QUOTES[openIndex].id === q.id) {
               renderModal(openIndex, false);
             }
-            renderFilters();
             updateAllTiles();
-            updateSummary();
           })
           .catch(function () { });
       }
@@ -899,11 +763,8 @@
         state.pressed = {};
         state.userVotes = {};
         state.counts = buildBaseCounts();
-        activeCountry = 'ALL';
         saveLocalState(state);
-        renderFilters();
         updateAllTiles();
-        updateSummary();
         if (openIndex >= 0) renderModal(openIndex, false);
       });
     }
@@ -923,9 +784,7 @@
             state.demoCountry = data.country;
           }
           saveLocalState(state);
-          renderFilters();
           updateAllTiles();
-          updateSummary();
           if (openIndex >= 0) renderModal(openIndex, false);
         })
         .catch(function () { });
