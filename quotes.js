@@ -9,11 +9,11 @@
 (function () {
   'use strict';
 
-  var QUOTES_API_BASE = '';
+  var QUOTES_API_BASE = 'https://quotes-api.sajagtsunami.workers.dev';
 
-  var STORAGE_PRESSED = 'iconic_quotes_pressed_v2';
-  var STORAGE_USER_VOTES = 'iconic_quotes_user_votes_v2';
-  var STORAGE_DEMO_COUNTRY = 'iconic_quotes_demo_country_v2';
+  var STORAGE_PRESSED = 'iconic_quotes_pressed_v3';
+  var STORAGE_USER_VOTES = 'iconic_quotes_user_votes_v3';
+  var STORAGE_DEMO_COUNTRY = 'iconic_quotes_demo_country_v3';
 
   var COUNTRIES = {
     JP: { name: 'Japan' },
@@ -274,7 +274,7 @@
     var pressed = readJson(STORAGE_PRESSED, null);
     var userVotes = readJson(STORAGE_USER_VOTES, null);
     var demoCountry = readString(STORAGE_DEMO_COUNTRY) || memoryDemoCountry;
-    if (!demoCountry || !COUNTRIES[demoCountry]) {
+    if (!demoCountry || !/^[A-Z]{2}$/.test(demoCountry)) {
       demoCountry = guessCountryFromTimezone();
     }
     return {
@@ -552,8 +552,9 @@
         if (!pressed) {
           mapMetaEl.textContent = 'Hidden until you vote';
         } else {
+          var vWord = total === 1 ? 'vote' : 'votes';
           var cWord = entries.length === 1 ? 'country' : 'countries';
-          mapMetaEl.textContent = total + ' votes across ' + entries.length + ' ' + cWord;
+          mapMetaEl.textContent = total + ' ' + vWord + ' across ' + entries.length + ' ' + cWord;
         }
       }
 
@@ -780,7 +781,7 @@
           if (Array.isArray(data.pressed)) {
             data.pressed.forEach(function (id) { state.pressed[id] = true; });
           }
-          if (data.country && COUNTRIES[data.country]) {
+          if (data.country && /^[A-Z]{2}$/.test(data.country)) {
             state.demoCountry = data.country;
           }
           saveLocalState(state);

@@ -4269,69 +4269,6 @@ html[data-theme="dark"] .qm-country:not(.is-lit) {
   background: var(--surface);
 }
 
-/* Demo Footer Note */
-.quotes-demo-note {
-  margin-top: 24px;
-  padding: 13px 16px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--surface) 50%, transparent);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 18px;
-  font: 400 0.82rem/1.45 var(--sans);
-  color: var(--ink-3);
-}
-
-.quotes-demo-note p {
-  margin: 0;
-}
-
-.quotes-demo-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.quotes-demo-country {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 500 0.78rem/1.2 var(--sans);
-  color: var(--ink-2);
-}
-
-.quotes-demo-country select {
-  font: 500 0.78rem/1.2 var(--sans);
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  padding: 4px 8px;
-  cursor: pointer;
-}
-
-.quotes-reset-btn {
-  appearance: none;
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  padding: 5px 11px;
-  font: 500 0.76rem/1.2 var(--sans);
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.quotes-reset-btn:hover {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
-}
-
 .quotes-noscript {
   padding: 20px 0;
   color: var(--ink-2);
