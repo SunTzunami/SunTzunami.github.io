@@ -14,7 +14,7 @@
 
     Promise.all([
       fetch('garmin-activities.json').then(function (r) { return r.ok ? r.json() : null; }),
-      fetch('runs-2026-grid.json').then(function (r) { return r.ok ? r.json() : null; })
+      fetch('runs-grid.json').then(function (r) { return r.ok ? r.json() : null; })
     ])
       .then(function (results) {
         var data = results[0];
@@ -149,10 +149,23 @@
           }
         }
 
-        if (cardEl && latestGrid) {
-          cardEl.onclick = function () {
-            if (window.openRunDetail) window.openRunDetail(latestGrid, grid);
-          };
+        var visualEl = document.getElementById('last-run-visual');
+        if (visualEl) {
+          visualEl.style.display = (latestGrid && latestGrid.path) ? '' : 'none';
+        }
+
+        if (cardEl) {
+          if (latestGrid) {
+            cardEl.style.cursor = 'pointer';
+            cardEl.title = 'Click to view run details';
+            cardEl.onclick = function () {
+              if (window.openRunDetail) window.openRunDetail(latestGrid, grid);
+            };
+          } else {
+            cardEl.style.cursor = '';
+            cardEl.removeAttribute('title');
+            cardEl.onclick = null;
+          }
         }
 
         if (data.updated && updatedEl) {

@@ -457,7 +457,7 @@
             yHtml += '</div>';
             yHtml += '<div class="yearly-metrics">';
             yHtml += '<div><span>Distance</span><strong>' + Number(yData.distance_km).toLocaleString() + ' km</strong></div>';
-            yHtml += '<div><span>Avg Pace</span><strong>' + formatPace(yData.avg_pace_min_km) + ' /km</strong></div>';
+            yHtml += '<div><span>Avg Pace</span><strong>' + (yData.avg_pace_min_km ? formatPace(yData.avg_pace_min_km) + ' /km' : '-') + '</strong></div>';
             yHtml += '<div><span>Avg HR</span><strong>' + (yData.avg_hr ? Math.round(yData.avg_hr) + ' bpm' : '-') + '</strong></div>';
             yHtml += '<div><span>Avg Distance</span><strong>' + (yData.distance_km / yData.runs).toFixed(1) + ' km</strong></div>';
             yHtml += '</div>';
@@ -540,12 +540,20 @@
       document.body.appendChild(tooltip);
     }
 
-    fetch('runs-2026-grid.json')
+    fetch('runs-grid.json')
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (runs) {
-        if (!runs || !runs.length) return;
+        var gridYear = (runs && runs[0] && runs[0].date) ? runs[0].date.slice(0, 4) : String(new Date().getFullYear());
+        var yearEl = document.getElementById('tapestry-year');
+        if (yearEl) yearEl.textContent = gridYear;
 
         var countEl = document.getElementById('tapestry-run-count');
+        if (!runs || !runs.length) {
+          if (countEl) countEl.textContent = '0';
+          container.innerHTML = '<p class="grid-loading">No ' + gridYear + ' runs yet \u2014 check back after the first run of the year.</p>';
+          return;
+        }
+
         if (countEl) countEl.textContent = runs.length;
 
         container.innerHTML = '';

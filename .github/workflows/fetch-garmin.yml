@@ -57,7 +57,7 @@ jobs:
           # 3. Transform into lightweight JSON for the site, download FITs & fetch weather
           GARMIN_TOKEN="${TOKEN}" python3 - <<'PYEOF'
           import glob, io, json, math, os, sys, urllib.parse, urllib.request, zipfile
-          from datetime import datetime, timezone
+          from datetime import datetime, timedelta, timezone
 
           TREADMILL_PATH = "M 32 24 L 68 24 A 26 26 0 0 1 68 76 L 32 76 A 26 26 0 0 1 32 24 Z"
 
@@ -325,11 +325,28 @@ jobs:
                   existing_summary["total_duration_hours"] = round(existing_summary.get("total_duration_hours", 0) + dur / 60, 1)
 
                   yr = (act.get("date") or "")[:4]
-                  if yr and yr in existing_yearly:
-                      y = existing_yearly[yr]
-                      y["runs"] = y.get("runs", 0) + 1
+                  if yr:
+                      y = existing_yearly.setdefault(yr, {
+                          "year": yr,
+                          "runs": 0,
+                          "distance_km": 0.0,
+                          "duration_hours": 0.0,
+                          "avg_pace_min_km": None,
+                          "avg_hr": None,
+                      })
+                      prev_runs = y.get("runs", 0)
+                      y["runs"] = prev_runs + 1
                       y["distance_km"] = round(y.get("distance_km", 0) + dist, 1)
                       y["duration_hours"] = round(y.get("duration_hours", 0) + dur / 60, 1)
+                      if y["distance_km"] > 0:
+                          y["avg_pace_min_km"] = round((y["duration_hours"] * 60) / y["distance_km"], 2)
+                      hr = act.get("avg_hr")
+                      if hr is not None:
+                          prev_hr = y.get("avg_hr")
+                          if prev_hr is None or prev_runs == 0:
+                              y["avg_hr"] = round(float(hr), 1)
+                          else:
+                              y["avg_hr"] = round((prev_hr * prev_runs + float(hr)) / (prev_runs + 1), 1)
 
           output = {
               "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -344,17 +361,23 @@ jobs:
           with open("garmin-activities.json", "w") as f:
               json.dump(output, f, indent=2)
 
-          # Sync all qualifying activities from this batch into runs-2026-grid.json
+          # Sync all qualifying current-year activities into runs-grid.json (JST)
+          current_year = str(datetime.now(timezone(timedelta(hours=9))).year)
           token = os.environ.get("GARMIN_TOKEN", "")
           try:
-              with open("runs-2026-grid.json") as gf:
-                  grid = json.load(gf)
+              try:
+                  with open("runs-grid.json") as gf:
+                      grid = json.load(gf)
+              except FileNotFoundError:
+                  grid = []
+              # Keep only current-year runs so the grid rolls over cleanly each year
+              grid = [g for g in grid if str(g.get("date", "")).startswith(current_year)]
               grid_by_id = {g.get("id"): g for g in grid if g.get("id")}
 
               for act in reversed(activities):
                   aid = act.get("id")
                   date_full = act.get("date", "")
-                  if not aid or not date_full.startswith("2026"):
+                  if not aid or not date_full.startswith(current_year):
                       continue
 
                   raw_act = raw_by_id.get(aid, {})
@@ -441,7 +464,7 @@ jobs:
                       entry["color"] = speed_color(entry["spd"])
 
               grid.sort(key=lambda g: (g.get("date", ""), g.get("time", ""), g.get("id", 0)))
-              with open("runs-2026-grid.json", "w") as gf:
+              with open("runs-grid.json", "w") as gf:
                   json.dump(grid, gf)
           except Exception as e:
               print(f"Note: grid sync skipped: {e}", file=sys.stderr)
@@ -455,7 +478,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add garmin-activities.json runs-2026-grid.json
+          git add garmin-activities.json runs-grid.json
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "chore: update Garmin activities & route grid [skip ci]"
           git push

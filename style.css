@@ -3214,7 +3214,7 @@ html[data-theme="dark"] .route-grid-tooltip {
   margin-top: 3px;
 }
 
-/* ---------- 2026 Running Grid Showcase (Personal Page) ---------- */
+/* ---------- Running Grid Showcase (Personal Page) ---------- */
 .grid-showcase-block {
   margin-top: 2.75rem;
 }
@@ -3304,7 +3304,7 @@ html[data-theme="dark"] .route-grid-tooltip {
 }
 
 /* ==========================================================================
-   Run Telemetry Modal - Inspection Dialog for 2026 Runs
+   Run Telemetry Modal - Inspection Dialog for Runs
    ========================================================================== */
 .run-modal-backdrop {
   position: fixed;

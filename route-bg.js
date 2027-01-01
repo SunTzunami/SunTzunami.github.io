@@ -325,12 +325,12 @@
       return;
     }
 
-    var jsonUrl = (window.location.protocol === 'file:') ? 'runs-2026-grid.json' : '/runs-2026-grid.json';
+    var jsonUrl = (window.location.protocol === 'file:') ? 'runs-grid.json' : '/runs-grid.json';
 
     fetch(jsonUrl)
       .then(function (r) {
         if (!r.ok) {
-          return fetch('runs-2026-grid.json').then(function (r2) {
+          return fetch('runs-grid.json').then(function (r2) {
             return r2.ok ? r2.json() : Promise.reject(r2.status);
           });
         }
@@ -343,6 +343,7 @@
 
         var totalRuns = runs.length;
         var totalKm = runs.reduce(function (sum, r) { return sum + (r.dist || 0); }, 0);
+        var gridYear = (runs[0] && runs[0].date) ? runs[0].date.slice(0, 4) : String(new Date().getFullYear());
 
         // Ambient Background Grid Palette (Option A: Pure wallpaper, pointer-events: none)
         var container = document.createElement('div');
@@ -404,7 +405,7 @@
         badge.innerHTML =
           '<span class="route-bg-dot"></span>' +
           '<span class="route-bg-text">' +
-            '<strong>2026 Running Grid:</strong> ' + totalRuns + ' runs \u00b7 ' + Math.round(totalKm).toLocaleString() + ' km' +
+            '<strong>' + gridYear + ' Running Grid:</strong> ' + totalRuns + ' runs \u00b7 ' + Math.round(totalKm).toLocaleString() + ' km' +
           '</span>';
         document.body.appendChild(badge);
       })

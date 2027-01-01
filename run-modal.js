@@ -1,6 +1,6 @@
 /**
  * Run Telemetry Modal
- * Interactive inspection dialog for individual runs from the 2026 Route Tapestry.
+ * Interactive inspection dialog for individual runs from the Route Tapestry.
  * Displays normalized route geometry and detailed athletic metrics while strictly
  * preserving privacy (no raw GPS coordinates, street addresses, or map overlays).
  */
