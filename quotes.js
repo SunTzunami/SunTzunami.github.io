@@ -190,6 +190,22 @@
       text: 'Rest at the end not in the middle.',
       author: 'Kobe Bryant',
       mockCounts: { US: 19, IN: 14, JP: 11, CA: 7, GB: 5, DE: 4, BR: 4 }
+    },
+    {
+      id: 'ali-service',
+      image: 'images/quotes/ali-service.jpg',
+      tease: 'Service to others is the rent…',
+      text: 'Service to others is the rent you pay for your room here on Earth.',
+      author: 'Muhammad Ali',
+      mockCounts: { US: 16, IN: 12, GB: 9, JP: 7, CA: 6, BR: 5, DE: 4 }
+    },
+    {
+      id: 'campbell-hero',
+      image: 'images/quotes/campbell-hero.jpg',
+      tease: 'A hero is someone who has given…',
+      text: 'A hero is someone who has given his or her life to something bigger than oneself.',
+      author: 'Joseph Campbell',
+      mockCounts: { US: 12, GB: 9, JP: 8, IN: 7, DE: 5, CA: 4 }
     }
   ];
 
